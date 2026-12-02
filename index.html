@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversário de Namoro! ❤️</title>
+
+  <!-- Fontes elegantes e românticas (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barra de progresso da leitura no topo -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Canvas para confetes/corações ao vencer o jogo -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       1. CABEÇALHO / ABERTURA
+       Personalize o título, subtítulo, contador e música aqui.
+       ========================================================= -->
+  <header class="hero">
+    <!-- Partículas românticas flutuantes -->
+    <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+    <div class="hero-glow hero-glow--left" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow--right" aria-hidden="true"></div>
+
+    <div class="hero-content container">
+      <div class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Nosso Dia Especial
+      </div>
+
+      <h1 class="hero-title">
+        Feliz Aniversário de Namoro! <span class="heart-beat" aria-hidden="true">❤️</span>
+      </h1>
+      <p class="hero-subtitle">
+        Cada segundo ao seu lado transforma dias comuns nas minhas memórias favoritas.
+      </p>
+
+      <!-- Contador em tempo real (configure a data no arquivo script.js) -->
+      <section class="counter-card glass-card" aria-label="Contador de tempo juntos">
+        <p class="counter-label">Estamos escrevendo essa história há exatamente</p>
+        <div class="counter-grid" id="relationship-counter">
+          <div class="counter-item">
+            <span class="counter-value" id="days">0</span>
+            <span class="counter-unit">Dias</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-value" id="hours">00</span>
+            <span class="counter-unit">Horas</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-value" id="minutes">00</span>
+            <span class="counter-unit">Minutos</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-value" id="seconds">00</span>
+            <span class="counter-unit">Segundos</span>
+          </div>
+        </div>
+        <p class="start-date-display" id="start-date-text"></p>
+      </section>
+
+      <!-- Player de Música Estilo Vinil
+           COMO PERSONALIZAR A MÚSICA:
+           1) Coloque um arquivo chamado "musica.mp3" na mesma pasta deste index.html.
+           2) Ou substitua o "src" abaixo pelo link direto de um arquivo .mp3.
+           3) Se preferir usar Spotify/YouTube, apague o conteúdo de .music-card e cole o <iframe> aqui. -->
+      <section class="music-card glass-card" aria-label="Nossa música">
+        <div class="vinyl-wrapper" id="vinyl-wrapper" aria-hidden="true">
+          <div class="vinyl-disc">
+            <div class="vinyl-label">❤️</div>
+          </div>
+        </div>
+
+        <div class="music-body">
+          <div class="music-info">
+            <h2 class="music-title">A Nossa Trilha Sonora</h2>
+            <p class="music-subtitle" id="music-status">Clique no play para ouvir</p>
+          </div>
+
+          <div class="music-controls">
+            <button
+              type="button"
+              class="btn-play"
+              id="play-pause-btn"
+              aria-label="Tocar ou pausar música"
+            >
+              ▶
+            </button>
+
+            <div class="progress-area">
+              <input
+                type="range"
+                id="music-seek"
+                class="music-seek"
+                value="0"
+                min="0"
+                max="100"
+                aria-label="Progresso da música"
+              />
+              <div class="time-row">
+                <span id="current-time">0:00</span>
+                <span id="duration-time">0:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="music-controls-extra">
+            <label class="loop-toggle">
+              <input type="checkbox" id="loop-checkbox" checked />
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>Repetir música (loop)</span>
+            </label>
+          </div>
+        </div>
+
+        <audio id="bg-music" loop preload="metadata">
+          <source src="musica.mp3" type="audio/mpeg" />
+        </audio>
+      </section>
+
+      <a href="#nossa-historia" class="scroll-cue" aria-label="Rolar para Nossa História">
+        <span>Explorar nossa história</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         2. LINHA DO TEMPO DE MOMENTOS ("NOSSA HISTÓRIA")
+         Edite, adicione ou remova blocos <article class="timeline-item">
+         em ordem cronológica. A tag <img> é opcional.
+         ========================================================= -->
+    <section class="timeline-section" id="nossa-historia">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">Capítulos Inesquecíveis</span>
+        <h2>Nossa História</h2>
+        <p>Alguns dos momentos que marcaram a nossa caminhada até aqui.</p>
+      </div>
+
+      <div class="timeline">
+        <!-- Momento 1 -->
+        <article class="timeline-item" data-reveal>
+          <div class="timeline-dot" aria-hidden="true">❤</div>
+          <div class="timeline-card">
+            <span class="timeline-date">12 de Junho de 2024</span>
+            <h3>O Primeiro Encontro</h3>
+            <p>
+              O dia em que uma conversa despretensiosa virou horas de risadas e a certeza de que eu queria te ver de novo.
+            </p>
+            <!-- Foto opcional: clique abre em tela cheia -->
+            <button type="button" class="timeline-photo-btn" data-lightbox="fotos/momento1.jpg" data-caption="O Primeiro Encontro — 12 de Junho de 2024">
+              <img
+                src="fotos/momento1.jpg"
+                alt="Nosso primeiro encontro"
+                class="timeline-photo"
+                onerror="this.closest('.timeline-photo-btn').style.display='none'"
+              />
+              <span class="photo-zoom-hint">Ampliar foto</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Momento 2 -->
+        <article class="timeline-item" data-reveal>
+          <div class="timeline-dot" aria-hidden="true">❤</div>
+          <div class="timeline-card">
+            <span class="timeline-date">05 de Agosto de 2024</span>
+            <h3>O Pedido Oficial</h3>
+            <p>
+              Coração acelerado, sorriso bobo e o "sim" mais bonito que eu já ouvi na vida.
+            </p>
+          </div>
+        </article>
+
+        <!-- Momento 3 -->
+        <article class="timeline-item" data-reveal>
+          <div class="timeline-dot" aria-hidden="true">❤</div>
+          <div class="timeline-card">
+            <span class="timeline-date">20 de Dezembro de 2024</span>
+            <h3>Nossa Primeira Viagem</h3>
+            <p>
+              Mala pronta, música no carro e a descoberta de que qualquer lugar fica melhor com você.
+            </p>
+            <button type="button" class="timeline-photo-btn" data-lightbox="fotos/momento3.jpg" data-caption="Nossa Primeira Viagem — 20 de Dezembro de 2024">
+              <img
+                src="fotos/momento3.jpg"
+                alt="Nossa primeira viagem juntos"
+                class="timeline-photo"
+                onerror="this.closest('.timeline-photo-btn').style.display='none'"
+              />
+              <span class="photo-zoom-hint">Ampliar foto</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Momento 4 -->
+        <article class="timeline-item" data-reveal>
+          <div class="timeline-dot" aria-hidden="true">❤</div>
+          <div class="timeline-card">
+            <span class="timeline-date">Hoje</span>
+            <h3>Celebrando Mais um Ciclo</h3>
+            <p>
+              Obrigado(a) por ser meu porto seguro, minha parceria e meu amor. Que venham muitos outros anos!
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. JOGO DA MEMÓRIA COM FOTOS
+         As 6 fotos são configuradas no arquivo script.js
+         (fotos/foto1.jpg até fotos/foto6.jpg).
+         ========================================================= -->
+    <section class="memory-section" id="jogo-da-memoria">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">Desafio Romântico</span>
+        <h2>Jogo da Memória das Nossas Fotos</h2>
+        <p>Encontre todos os 6 pares para desbloquear uma surpresa especial!</p>
+      </div>
+
+      <div class="game-panel" data-reveal>
+        <div class="game-toolbar">
+          <div class="game-stats">
+            <div class="stat-pill">
+              <span class="stat-label">Tentativas</span>
+              <strong id="attempts-count">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Pares</span>
+              <strong><span id="pairs-count">0</span> / 6</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-restart" id="restart-game-btn">
+            ↻ Reiniciar
+          </button>
+        </div>
+
+        <div class="game-progress-track" aria-hidden="true">
+          <div class="game-progress-fill" id="game-progress-fill"></div>
+        </div>
+
+        <div class="memory-grid" id="memory-grid" aria-label="Tabuleiro do jogo da memória">
+          <!-- As cartas são geradas automaticamente pelo script.js -->
+        </div>
+      </div>
+
+      <!-- Mensagem Surpresa Final (revelada ao completar todos os pares) -->
+      <section
+        class="surprise-message"
+        id="surprise-message"
+        aria-live="polite"
+        hidden
+      >
+        <div class="surprise-seal" aria-hidden="true">💌</div>
+        <span class="surprise-tag">Surpresa Desbloqueada</span>
+        <h3>Você encontrou todas as nossas memórias!</h3>
+        <p>
+          <!-- PERSONALIZE SUA MENSAGEM SURPRESA AQUI -->
+          Feliz aniversário de namoro, meu amor! Cada foto aqui guarda um pedacinho da felicidade que você traz para os meus dias. Obrigado(a) por caminhar comigo, rir comigo e fazer da nossa história a mais linda de todas. Te amo hoje e sempre!
+        </p>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         4. CARROSSEL DE FOTOS ("GALERIA DE MEMÓRIAS")
+         Personalize os slides abaixo adicionando ou editando
+         cada <figure class="carousel-slide">.
+         ========================================================= -->
+    <section class="carousel-section" id="galeria-de-fotos">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">Álbum Especial</span>
+        <h2>Nossos Momentos em Fotos</h2>
+        <p>Deslize ou use as setas para reviver cada lembrança.</p>
+      </div>
+
+      <div class="carousel-wrapper" data-reveal>
+        <div class="carousel-viewport" id="carousel-viewport" tabindex="0" aria-roledescription="carousel" aria-label="Galeria de fotos do casal">
+          <div class="carousel-track" id="carousel-track">
+            <figure class="carousel-slide">
+              <img src="fotos/foto1.jpg" alt="Pôr do sol na praia" />
+              <figcaption class="carousel-caption">
+                <span class="caption-tag">Memória 01</span>
+                <h3>Pôr do Sol na Praia</h3>
+              </figcaption>
+            </figure>
+
+            <figure class="carousel-slide">
+              <img src="fotos/foto2.jpg" alt="Nosso café da manhã especial" />
+              <figcaption class="carousel-caption">
+                <span class="caption-tag">Memória 02</span>
+                <h3>Café da Manhã Juntos</h3>
+              </figcaption>
+            </figure>
+
+            <figure class="carousel-slide">
+              <img src="fotos/foto3.jpg" alt="Nosso piquenique romântico" />
+              <figcaption class="carousel-caption">
+                <span class="caption-tag">Memória 03</span>
+                <h3>Piquenique ao Entardecer</h3>
+              </figcaption>
+            </figure>
+
+            <figure class="carousel-slide">
+              <img src="fotos/foto4.jpg" alt="Caminhada sob as luzes da noite" />
+              <figcaption class="carousel-caption">
+                <span class="caption-tag">Memória 04</span>
+                <h3>Sob as Luzes da Noite</h3>
+              </figcaption>
+            </figure>
+
+            <figure class="carousel-slide">
+              <img src="fotos/foto5.jpg" alt="Nascer do sol na montanha" />
+              <figcaption class="carousel-caption">
+                <span class="caption-tag">Memória 05</span>
+                <h3>Nascer do Sol na Montanha</h3>
+              </figcaption>
+            </figure>
+
+            <figure class="carousel-slide">
+              <img src="fotos/foto6.jpg" alt="Buquê de rosas especial" />
+              <figcaption class="carousel-caption">
+                <span class="caption-tag">Memória 06</span>
+                <h3>Detalhes de Carinho</h3>
+              </figcaption>
+            </figure>
+          </div>
+
+          <button type="button" class="carousel-btn carousel-btn--prev" id="carousel-prev" aria-label="Foto anterior">
+            ‹
+          </button>
+          <button type="button" class="carousel-btn carousel-btn--next" id="carousel-next" aria-label="Próxima foto">
+            ›
+          </button>
+        </div>
+
+        <div class="carousel-footer">
+          <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Selecionar foto"></div>
+          <div class="carousel-meta">
+            <span class="carousel-counter" id="carousel-counter">1 / 6</span>
+            <button type="button" class="carousel-autoplay-btn" id="carousel-autoplay-btn" aria-label="Pausar apresentação automática">
+              ⏸ Pausar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Lightbox para ampliar fotos da linha do tempo -->
+  <div class="lightbox" id="photo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Visualização da foto">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar foto">✕</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightbox-img" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <footer class="footer">
+    <p>Feito com todo o meu carinho ❤️ Para nós dois.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
