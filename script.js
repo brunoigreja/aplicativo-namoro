@@ -2,24 +2,50 @@
    CONFIGURAÇÕES FÁCEIS DE PERSONALIZAR
    ========================================================= */
 
-// 1. DATA DE INÍCIO DO NAMORO (formato: "AAAA-MM-DDTHH:MM:SS")
-const DATA_INICIO_NAMORO = "2024-06-12T00:00:00";
+// 1. DATA EM QUE NOS CONHECEMOS (formato: "AAAA-MM-DDTHH:MM:SS")
+const DATA_EM_QUE_NOS_CONHECEMOS = "2024-12-03T00:00:00";
 
-// 2. FOTOS DO JOGO DA MEMÓRIA (6 fotos = 12 cartas / 6 pares)
-const FOTOS_JOGO = [
-  { id: 1, src: "fotos/foto1.jpg", alt: "Nossa foto na praia ao pôr do sol" },
-  { id: 2, src: "fotos/foto2.jpg", alt: "Nosso café da manhã especial" },
-  { id: 3, src: "fotos/foto3.jpg", alt: "Nosso piquenique romântico" },
-  { id: 4, src: "fotos/foto4.jpg", alt: "Caminhada sob as luzes da noite" },
-  { id: 5, src: "fotos/foto5.jpg", alt: "Nascer do sol na montanha" },
-  { id: 6, src: "fotos/foto6.jpg", alt: "Buquê de rosas especial" },
+// 2. FOTOS DO ÁLBUM (todas as fotos enviadas)
+const FOTOS_CARROSSEL = [
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.04 (1).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.04 (2).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.04.jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.05 (1).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.05 (2).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.05 (3).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.05.jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.06 (1).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.06 (2).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.06 (3).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.06.jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.07 (1).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.07 (2).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.07 (3).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.07 (4).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.07.jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.08 (1).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.08 (2).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.08.jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.19 (1).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.19 (2).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.19.jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.20 (1).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.20 (2).jpeg",
+  "fotos/WhatsApp Image 2026-12-02 at 19.37.20.jpeg",
 ];
 
+// 6 fotos do álbum formam os 6 pares do jogo da memória.
+const FOTOS_JOGO = FOTOS_CARROSSEL.slice(0, 6).map((src, index) => ({
+  id: index + 1,
+  src,
+  alt: `Nossa foto ${String(index + 1).padStart(2, "0")}`,
+}));
+
 /* =========================================================
-   1. CONTADOR DE TEMPO JUNTOS EM TEMPO REAL
+   1. CONTADOR DE TEMPO DESDE QUE NOS CONHECEMOS
    ========================================================= */
 function iniciarContador() {
-  const dataInicio = new Date(DATA_INICIO_NAMORO);
+  const dataInicio = new Date(DATA_EM_QUE_NOS_CONHECEMOS);
   const elDias = document.getElementById("days");
   const elHoras = document.getElementById("hours");
   const elMinutos = document.getElementById("minutes");
@@ -464,6 +490,36 @@ function iniciarJogoDaMemoria() {
 /* =========================================================
    7. CARROSSEL DE FOTOS INTERATIVO
    ========================================================= */
+function gerarSlidesCarrossel() {
+  const track = document.getElementById("carousel-track");
+  if (!track) return;
+
+  FOTOS_CARROSSEL.forEach((src, index) => {
+    const slide = document.createElement("figure");
+    slide.className = "carousel-slide";
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = `Foto nossa ${String(index + 1).padStart(2, "0")}`;
+    img.loading = index === 0 ? "eager" : "lazy";
+    img.decoding = "async";
+
+    const caption = document.createElement("figcaption");
+    caption.className = "carousel-caption";
+
+    const tag = document.createElement("span");
+    tag.className = "caption-tag";
+    tag.textContent = `Memória ${String(index + 1).padStart(2, "0")}`;
+
+    const title = document.createElement("h3");
+    title.textContent = "Um momento nosso";
+
+    caption.append(tag, title);
+    slide.append(img, caption);
+    track.appendChild(slide);
+  });
+}
+
 function iniciarCarrossel() {
   const track = document.getElementById("carousel-track");
   const viewport = document.getElementById("carousel-viewport");
@@ -600,5 +656,6 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarScrollEfeitos();
   iniciarLightbox();
   iniciarJogoDaMemoria();
+  gerarSlidesCarrossel();
   iniciarCarrossel();
 });
